@@ -673,10 +673,12 @@ class Jacobi(ClassicalRecurrenceRelation):
         a, b = self.alpha, self.beta
         lognum = (a + b + 1) * jnp.log(2) + gammaln(k + a + 1) + gammaln(k + b + 1)
         logden = jnp.log(2 * k + a + b + 1) + gammaln(k + a + b + 1) + gammaln(k + 1)
-        hn = jnp.exp(0.5 * (lognum - logden))
 
-        h0 = jnp.exp(0.5*(lognum - gammaln(a + b + 2)))
-        return jnp.where(k==0, h0, hn)
+        tmp_n = (lognum - logden)
+        tmp_0 = (lognum - gammaln(a + b + 2))
+
+        tmp = jnp.where(k==0, tmp_0, tmp_n)
+        return jnp.exp(0.5 * tmp)
 
     def _std_scale(self, k: jax.Array) -> jax.Array:
         a, b = self.alpha, self.beta
